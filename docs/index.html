@@ -1,1 +1,1850 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My - Personal</title>
+
+  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /*-----------------------------------*\
+      #COPYRIGHT
+      copyright 2022 @codewithsadee
+    \*-----------------------------------*/
+
+    /*-----------------------------------*\
+      #CUSTOM PROPERTY
+    \*-----------------------------------*/
+
+    
+    :root {
+      --bg-gradient-onyx: linear-gradient(
+        to bottom right,
+        hsl(240, 1%, 25%) 3%,
+        hsl(0, 0%, 19%) 97%
+      );
+
+      --bg-gradient-jet: linear-gradient(
+        to bottom right,
+        hsla(240, 1%, 18%, 0.251) 0%,
+        hsla(240, 2%, 11%, 0) 100%
+      ), hsl(240, 2%, 13%);
+
+      --bg-gradient-yellow-1: linear-gradient(
+        to bottom right,
+        hsl(45, 100%, 71%) 0%,
+        hsla(36, 100%, 69%, 0) 50%
+      );
+
+      --bg-gradient-yellow-2: linear-gradient(
+        135deg,
+        hsla(45, 100%, 71%, 0.251) 0%,
+        hsla(35, 100%, 68%, 0) 59.86%
+      ), hsl(240, 2%, 13%);
+
+      --border-gradient-onyx: linear-gradient(
+        to bottom right,
+        hsl(0, 0%, 25%) 0%,
+        hsla(0, 0%, 25%, 0) 50%
+      );
+
+      --text-gradient-yellow: linear-gradient(
+        to right,
+        hsl(45, 100%, 72%),
+        hsl(35, 100%, 68%)
+      );
+
+      --jet: hsl(0, 0%, 22%);
+      --onyx: hsl(240, 1%, 17%);
+      --eerie-black-1: hsl(240, 2%, 13%);
+      --eerie-black-2: hsl(240, 2%, 12%);
+      --smoky-black: hsl(0, 0%, 7%);
+
+      --white-1: hsl(0, 0%, 100%);
+      --white-2: hsl(0, 0%, 98%);
+
+      --orange-yellow-crayola: hsl(45, 100%, 72%);
+      --vegas-gold: hsl(45, 54%, 58%);
+      --light-gray: hsl(0, 0%, 84%);
+      --light-gray-70: hsla(0, 0%, 84%, 0.7);
+      --bittersweet-shimmer: hsl(0, 43%, 51%);
+
+      --ff-poppins: 'Poppins', sans-serif;
+
+      --fs-1: 24px;
+      --fs-2: 18px;
+      --fs-3: 17px;
+      --fs-4: 16px;
+      --fs-5: 15px;
+      --fs-6: 14px;
+      --fs-7: 13px;
+      --fs-8: 11px;
+
+      --fw-300: 300;
+      --fw-400: 400;
+      --fw-500: 500;
+      --fw-600: 600;
+
+      --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.25);
+      --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.25);
+      --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.25);
+      --shadow-5: 0 24px 80px hsla(0, 0%, 0%, 0.25);
+
+      --transition-1: 0.25s ease;
+      --transition-2: 0.5s ease-in-out;
+    }
+
+
+    /*-----------------------------------*\
+      #RESET
+    \*-----------------------------------*/
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    li {
+      list-style: none;
+    }
+
+    img,
+    ion-icon,
+    a,
+    button,
+    time,
+    span {
+      display: block;
+    }
+
+    button {
+      font: inherit;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    input,
+    textarea {
+      display: block;
+      width: 100%;
+      background: none;
+      font: inherit;
+    }
+
+    ::selection {
+      background: var(--orange-yellow-crayola);
+      color: var(--smoky-black);
+    }
+
+    :focus {
+      outline-color: var(--orange-yellow-crayola);
+    }
+
+    html {
+      font-family: var(--ff-poppins);
+    }
+
+    body {
+      background: var(--smoky-black);
+    }
+
+
+    /*-----------------------------------*\
+      #REUSED STYLE
+    \*-----------------------------------*/
+
+    .sidebar,
+    article {
+      background: var(--eerie-black-2);
+      border: 1px solid var(--jet);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: var(--shadow-1);
+      z-index: 1;
+    }
+
+    .separator {
+      width: 100%;
+      height: 1px;
+      background: var(--jet);
+      margin: 16px 0;
+    }
+
+    .icon-box {
+      position: relative;
+      background: var(--border-gradient-onyx);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 16px;
+      color: var(--orange-yellow-crayola);
+      box-shadow: var(--shadow-1);
+      z-index: 1;
+    }
+
+    .icon-box::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      background: var(--eerie-black-1);
+      border-radius: inherit;
+      z-index: -1;
+    }
+
+    .icon-box ion-icon {
+      --ionicon-stroke-width: 35px;
+    }
+
+    article {
+      display: none;
+    }
+
+    article.active {
+      display: block;
+      animation: fade 0.5s ease backwards;
+    }
+
+    @keyframes fade {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .h2,
+    .h3,
+    .h4,
+    .h5 {
+      color: var(--white-2);
+      text-transform: capitalize;
+    }
+
+    .h2 { font-size: var(--fs-1); }
+    .h3 { font-size: var(--fs-2); }
+    .h4 { font-size: var(--fs-4); }
+
+    .article-title {
+      position: relative;
+      padding-bottom: 7px;
+      margin-bottom: 30px;
+    }
+
+    .article-title::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 30px;
+      height: 3px;
+      background: var(--text-gradient-yellow);
+      border-radius: 3px;
+    }
+
+
+    /*-----------------------------------*\
+      #MAIN
+    \*-----------------------------------*/
+
+    main {
+      margin: 15px 12px;
+      margin-bottom: 75px;
+      min-width: 259px;
+    }
+
+
+    /*-----------------------------------*\
+      #SIDEBAR
+    \*-----------------------------------*/
+
+    .sidebar {
+      margin-bottom: 15px;
+      max-height: 112px;
+      overflow: hidden;
+      transition: var(--transition-2);
+    }
+
+    .sidebar.active {
+      max-height: 405px;
+    }
+
+    .sidebar-info {
+      position: relative;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .avatar-box {
+      background: var(--bg-gradient-onyx);
+      border-radius: 20px;
+    }
+
+    .info-content .name {
+      color: var(--orange-yellow-crayola);
+      font-size: var(--fs-3);
+      font-weight: var(--fw-600);
+      letter-spacing: -0.25px;
+      margin-bottom: 10px;
+    }
+
+    .info-content .title {
+      color: var(--white-1);
+      background: var(--onyx);
+      font-size: var(--fs-8);
+      font-weight: var(--fw-400);
+      width: max-content;
+      padding: 3px 12px;
+      border-radius: 8px;
+    }
+
+    .info_more-btn {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      border-radius: 0 15px;
+      font-size: 13px;
+      color: var(--orange-yellow-crayola);
+      background: var(--border-gradient-onyx);
+      padding: 10px;
+      box-shadow: var(--shadow-2);
+      transition: var(--transition-1);
+      z-index: 1;
+    }
+
+    .info_more-btn::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      background: var(--bg-gradient-jet);
+      transition: var(--transition-1);
+      z-index: -1;
+    }
+
+    .info_more-btn:hover,
+    .info_more-btn:focus {
+      background: var(--bg-gradient-yellow-1);
+    }
+
+    .info_more-btn:hover::before,
+    .info_more-btn:focus::before {
+      background: var(--bg-gradient-yellow-2);
+    }
+
+    .info_more-btn span {
+      display: none;
+    }
+
+    .sidebar-info_more {
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition-2);
+    }
+
+    .sidebar.active .sidebar-info_more {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .contacts-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .contact-item {
+      min-width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .contact-info {
+      max-width: calc(100% - 46px);
+      width: calc(100% - 46px);
+    }
+
+    .contact-title {
+      color: var(--light-gray-70);
+      font-size: var(--fs-8);
+      font-weight: var(--fw-600);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .contact-info :is(.contact-link, time, address) {
+      color: var(--white-2);
+      font-size: var(--fs-7);
+      font-weight: var(--fw-500);
+    }
+
+    .contact-info address {
+      font-style: normal;
+    }
+
+    .social-list {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 15px;
+      padding-bottom: 4px;
+      padding-left: 7px;
+    }
+
+    .social-item .social-link {
+      color: var(--light-gray-70);
+      font-size: 20px;
+      transition: var(--transition-1);
+    }
+
+    .social-item .social-link:hover {
+      color: var(--orange-yellow-crayola);
+      transform: translateY(-2px);
+    }
+
+
+    /*-----------------------------------*\
+      #NAVBAR
+    \*-----------------------------------*/
+
+    .navbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: hsla(240, 1%, 17%, 0.75);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--jet);
+      border-radius: 12px 12px 0 0;
+      box-shadow: var(--shadow-2);
+      z-index: 5;
+    }
+
+    .navbar-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 0 10px;
+    }
+
+    .navbar-link {
+      color: var(--light-gray);
+      font-size: var(--fs-8);
+      font-weight: var(--fw-500);
+      padding: 20px 7px;
+      transition: color var(--transition-1);
+    }
+
+    .navbar-link:hover,
+    .navbar-link:focus {
+      color: var(--light-gray-70);
+    }
+
+    .navbar-link.active {
+      color: var(--orange-yellow-crayola);
+    }
+
+
+    /*-----------------------------------*\
+      #ABOUT
+    \*-----------------------------------*/
+
+    .about .article-title {
+      margin-bottom: 15px;
+    }
+
+    .about-text {
+      color: var(--light-gray);
+      font-size: var(--fs-6);
+      font-weight: var(--fw-400);
+      line-height: 1.7;
+    }
+
+    .about-text p {
+      margin-bottom: 15px;
+    }
+
+    .about-text strong {
+      color: var(--orange-yellow-crayola);
+      font-weight: var(--fw-600);
+    }
+
+
+    /*-----------------------------------*\
+      #SERVICE
+    \*-----------------------------------*/
+
+    .service {
+      margin-bottom: 35px;
+    }
+
+    .service-title {
+      margin-bottom: 20px;
+    }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .service-item {
+      position: relative;
+      background: var(--border-gradient-onyx);
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-2);
+      z-index: 1;
+    }
+
+    .service-item::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      background: var(--bg-gradient-jet);
+      border-radius: inherit;
+      z-index: -1;
+    }
+
+    .service-icon-box {
+      margin-bottom: 10px;
+    }
+
+    .service-icon-box img {
+      margin: auto;
+    }
+
+    .service-content-box {
+      text-align: center;
+    }
+
+    .service-item-title {
+      margin-bottom: 7px;
+      font-weight: var(--fw-600);
+    }
+
+    .service-item-text {
+      color: var(--light-gray);
+      font-size: var(--fs-6);
+      font-weight: var(--fw-400);
+      line-height: 1.7;
+    }
+
+
+    /*-----------------------------------*\
+      #RESPONSIVE
+    \*-----------------------------------*/
+
+    @media (min-width: 450px) {
+      .service-item {
+        padding: 22px;
+      }
+    }
+
+    @media (min-width: 580px) {
+
+      :root {
+        --fs-1: 32px;
+        --fs-2: 24px;
+        --fs-3: 26px;
+        --fs-4: 18px;
+        --fs-6: 15px;
+        --fs-7: 15px;
+        --fs-8: 12px;
+      }
+
+      .sidebar,
+      article {
+        width: 520px;
+        margin-inline: auto;
+        padding: 30px;
+      }
+
+      .article-title {
+        font-weight: var(--fw-600);
+        padding-bottom: 15px;
+      }
+
+      .article-title::after {
+        width: 40px;
+        height: 5px;
+      }
+
+      .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        font-size: 18px;
+      }
+
+      main {
+        margin-top: 60px;
+        margin-bottom: 100px;
+      }
+
+      .sidebar {
+        max-height: 180px;
+        margin-bottom: 30px;
+      }
+
+      .sidebar.active {
+        max-height: 584px;
+      }
+
+      .sidebar-info {
+        gap: 25px;
+      }
+
+      .avatar-box {
+        border-radius: 30px;
+      }
+
+      .avatar-box img {
+        width: 120px;
+      }
+
+      .info-content .name {
+        margin-bottom: 15px;
+      }
+
+      .info-content .title {
+        padding: 5px 18px;
+      }
+
+      .info_more-btn {
+        top: -30px;
+        right: -30px;
+        padding: 10px 15px;
+      }
+
+      .info_more-btn span {
+        display: block;
+        font-size: var(--fs-8);
+      }
+
+      .info_more-btn ion-icon {
+        display: none;
+      }
+
+      .separator {
+        margin: 32px 0;
+      }
+
+      .contacts-list {
+        gap: 20px;
+      }
+
+      .contact-info {
+        max-width: calc(100% - 64px);
+        width: calc(100% - 64px);
+      }
+
+      .navbar {
+        border-radius: 20px 20px 0 0;
+      }
+
+      .navbar-list {
+        gap: 20px;
+      }
+
+      .navbar-link {
+        --fs-8: 14px;
+      }
+
+      .about .article-title {
+        margin-bottom: 20px;
+      }
+
+      .about-text {
+        margin-bottom: 40px;
+      }
+
+      .service-item {
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 30px;
+      }
+
+      .service-icon-box {
+        margin-bottom: 0;
+        margin-top: 5px;
+      }
+
+      .service-content-box {
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 768px) {
+
+      .sidebar,
+      article {
+        width: 700px;
+      }
+
+      .contacts-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 15px;
+      }
+
+      .navbar-link {
+        --fs-8: 15px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+
+      :root {
+        --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.125);
+        --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.125);
+        --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.125);
+      }
+
+      .sidebar,
+      article {
+        width: 950px;
+        box-shadow: var(--shadow-5);
+      }
+
+      main {
+        margin-bottom: 60px;
+      }
+
+      .main-content {
+        position: relative;
+        width: max-content;
+        margin: auto;
+      }
+
+      .navbar {
+        position: absolute;
+        bottom: auto;
+        top: 0;
+        left: auto;
+        right: 0;
+        width: max-content;
+        border-radius: 0 20px;
+        padding: 0 20px;
+        box-shadow: none;
+      }
+
+      .navbar-list {
+        gap: 30px;
+        padding: 0 20px;
+      }
+
+      .navbar-link {
+        font-weight: var(--fw-500);
+      }
+
+      .service-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 25px;
+      }
+    }
+
+    /*-----------------------------------*\
+      #HTML PROTECTION
+    \*-----------------------------------*/
+
+    body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    img,
+    svg,
+    video,
+    canvas {
+      -webkit-user-select: none;
+      user-select: none;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+
+    button,
+    a,
+    input,
+    textarea,
+    select,
+    [tabindex] {
+      outline: none !important;
+      -webkit-tap-highlight-color: transparent !important;
+    }
+
+    button:focus,
+    button:active,
+    button:focus-visible,
+    a:focus,
+    a:active {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+/* ===== FORCE HIDE PAGE SCROLLBAR ===== */
+
+html,
+body {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+main::-webkit-scrollbar,
+.main-content::-webkit-scrollbar,
+article::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* ==============================
+   PROJECT CAROUSEL
+============================== */
+
+.navbar-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.navbar-link ion-icon {
+  font-size: 17px;
+}
+
+.project-carousel {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #171717;
+  border: 1px solid var(--jet);
+  touch-action: pan-y;
+}
+
+.project-track {
+  display: flex;
+  gap: 15px;
+  padding: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-track::-webkit-scrollbar {
+  display: none;
+}
+
+.project-card {
+  flex: 0 0 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #383838;
+  background: #222;
+  scroll-snap-align: center;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.project-indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 17px;
+}
+
+.project-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 20px;
+  background: #555;
+  transition: .3s ease;
+}
+
+.project-dot.active {
+  width: 20px;
+  background: var(--orange-yellow-crayola);
+}
+
+.projects {
+  min-height: 350px;
+}
+
+@media (min-width: 580px) {
+  .project-card {
+    flex-basis: 85%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-card {
+    flex-basis: 70%;
+  }
+  }
+
+/* =================================
+   IOS STYLE GLASS NAVIGATION
+================================= */
+
+.navbar {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 30px);
+  z-index: 99;
+
+  background: transparent;
+  border: none;
+  border-radius: 25px;
+  padding: 0;
+
+  box-shadow: none;
+}
+
+.navbar-glass {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 8px;
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,.14),
+      rgba(255,255,255,.035) 45%,
+      rgba(255,255,255,.075)
+    );
+
+  border: 1px solid rgba(255,255,255,.16);
+
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+  box-shadow:
+    0 8px 30px rgba(0,0,0,.4),
+    inset 0 1px 1px rgba(255,255,255,.18),
+    inset 0 -1px 1px rgba(255,255,255,.04);
+
+  overflow: hidden;
+}
+
+/* Pantulan cahaya */
+
+.navbar-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    120deg,
+    transparent 10%,
+    rgba(255,255,255,.12) 45%,
+    transparent 75%
+  );
+
+  opacity: .7;
+}
+
+/* Slider pilihan */
+
+.nav-glider {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  width: 0;
+  height: calc(100% - 14px);
+
+  border-radius: 17px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.20),
+    rgba(255,255,255,.07)
+  );
+
+  border: 1px solid rgba(255,255,255,.20);
+
+  box-shadow:
+    0 0 15px rgba(255,255,255,.08),
+    inset 0 1px 2px rgba(255,255,255,.2),
+    inset 0 -1px 2px rgba(255,255,255,.06);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  pointer-events: none;
+  transition:
+    transform .45s cubic-bezier(.2,.8,.2,1),
+    width .35s ease;
+}
+
+/* Tombol */
+
+.navbar-link {
+  position: relative;
+  z-index: 2;
+
+  width: 82px;
+  min-height: 62px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+
+  padding: 8px 5px;
+
+  color: rgba(255,255,255,.60);
+  background: transparent;
+  border: none;
+  border-radius: 17px;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  transition:
+    color .3s ease,
+    transform .2s ease,
+    filter .3s ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.navbar-link ion-icon {
+  font-size: 21px;
+  display: block;
+  transition: transform .25s ease;
+}
+
+.navbar-link span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .2px;
+}
+
+.navbar-link.active {
+  color: var(--orange-yellow-crayola);
+  filter: drop-shadow(0 0 7px rgba(255,215,100,.22));
+}
+
+.navbar-link.active ion-icon {
+  transform: translateY(-1px);
+}
+
+/* Efek tekan */
+
+.navbar-link:active {
+  transform: scale(.90);
+}
+
+.navbar-link:active ion-icon {
+  transform: scale(1.16);
+}
+
+/* Efek tekan lama */
+
+.navbar-link.pressing {
+  transform: scale(.93);
+  filter: brightness(1.4);
+}
+
+.navbar-link.pressing ion-icon {
+  transform: scale(1.18);
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+  .navbar {
+    position: absolute;
+    top: 0;
+    bottom: auto;
+    right: 0;
+    left: auto;
+    transform: none;
+  }
+}
+
+
+/* =====================================
+   EXTENDED IOS GLASS NAVBAR
+===================================== */
+
+.navbar {
+  width: min(360px, calc(100% - 40px)) !important;
+  max-width: 360px !important;
+}
+
+.navbar-glass {
+  width: 100%;
+  min-height: 76px;
+  justify-content: space-between !important;
+  gap: 0 !important;
+  padding: 7px 10px !important;
+  border-radius: 25px !important;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  transition:
+    transform .35s cubic-bezier(.2,.8,.2,1),
+    box-shadow .35s ease,
+    background .35s ease;
+}
+
+/* Tombol di kedua ujung */
+
+.navbar-link {
+  flex: 1 1 50%;
+  width: auto !important;
+  min-width: 0;
+  min-height: 62px;
+  position: relative;
+  z-index: 3;
+}
+
+/* Slider glass */
+
+.nav-glider {
+  z-index: 1;
+  top: 7px;
+  height: calc(100% - 14px);
+  border-radius: 19px;
+
+  transition:
+    transform .45s cubic-bezier(.22,1,.36,1),
+    width .35s ease,
+    background .3s ease,
+    box-shadow .3s ease;
+}
+
+/* Pantulan cahaya tambahan */
+
+.navbar-glass::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: 2;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255,255,255,.17) 48%,
+    rgba(255,255,255,.04) 53%,
+    transparent 65%
+  );
+
+  transform: translateX(-65%);
+  opacity: 0;
+  transition: .5s ease;
+}
+
+/* Long press effect */
+
+.navbar-glass.holding {
+  transform: scale(1.055);
+
+  background: rgba(255,255,255,.13);
+
+  box-shadow:
+    0 12px 40px rgba(0,0,0,.5),
+    0 0 25px rgba(255,255,255,.12),
+    inset 0 1px 3px rgba(255,255,255,.35),
+    inset 0 -2px 5px rgba(255,255,255,.08);
+}
+
+.navbar-glass.holding::after {
+  opacity: 1;
+  transform: translateX(65%);
+}
+
+.navbar-glass.holding .nav-glider {
+  background: rgba(255,255,255,.24);
+
+  box-shadow:
+    0 0 22px rgba(255,255,255,.2),
+    inset 0 1px 4px rgba(255,255,255,.35);
+}
+
+.navbar-glass.holding .navbar-link ion-icon {
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 7px rgba(255,255,255,.5));
+}
+
+@media (min-width: 1024px) {
+  .navbar {
+    width: 360px !important;
+    max-width: 360px !important;
+  }
+}
+
+    
+  </style>
+</head>
+
+<body>
+
+  <!-- MAIN -->
+
+  <main>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" data-sidebar>
+
+      <div class="sidebar-info">
+
+        <figure class="avatar-box">
+          <img src="my-avatar.png" alt="Profile Avatar" width="80">
+        </figure>
+
+        <div class="info-content">
+          <h1 class="name" title="alfaditya">alfaditya</h1>
+          <p class="title">vibe code dev</p>
+        </div>
+
+        <button class="info_more-btn" data-sidebar-btn>
+          <span>Show Contacts</span>
+          <ion-icon name="chevron-down"></ion-icon>
+        </button>
+
+      </div>
+
+      <div class="sidebar-info_more">
+
+        <div class="separator"></div>
+
+        <ul class="contacts-list">
+
+          <!-- EMAIL -->
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+              <a href="mailto:aditkamujahat@gmail.com" class="contact-link">
+                aditkamujahat@gmail.com
+              </a>
+            </div>
+
+          </li>
+
+
+          <!-- BIRTHDAY -->
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="calendar-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Birthday</p>
+              <time datetime="2011-04-23">april 23, 2011</time>
+            </div>
+
+          </li>
+
+          <!-- LOCATION -->
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Location</p>
+              <address>Indonesia Riau</address>
+            </div>
+
+          </li>
+
+        </ul>
+
+        <div class="separator"></div>
+
+        <!-- SOCIAL MEDIA -->
+
+        <ul class="social-list">
+
+          <!-- WHATSAPP -->
+          <li class="social-item">
+            <a
+              href="https://wa.me/6282173694092"
+              class="social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+            >
+              <ion-icon name="logo-whatsapp"></ion-icon>
+            </a>
+          </li>
+
+          <!-- TELEGRAM -->
+          <li class="social-item">
+            <a
+              href="https://t.me/graveesix"
+              class="social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Telegram"
+            >
+              <ion-icon name="paper-plane-outline"></ion-icon>
+            </a>
+          </li>
+
+          <!-- DISCORD -->
+          <li class="social-item">
+            <a
+              href="https://discord.gg/BqKux2HZ"
+              class="social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Discord"
+            >
+              <ion-icon name="logo-discord"></ion-icon>
+            </a>
+          </li>
+
+          <!-- INSTAGRAM -->
+          <li class="social-item">
+            <a
+              href="https://www.instagram.com/mbguyovercook?fqnt=ZXRvZ2lsaHZlejJ2"
+              class="social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+      <!-- NAVBAR -->
+
+<nav class="navbar">
+  <div class="navbar-glass">
+
+    <span class="nav-glider"></span>
+
+    <button class="navbar-link active" data-nav-link="about">
+      <ion-icon name="person-outline"></ion-icon>
+      <span>About</span>
+    </button>
+
+    <button class="navbar-link" data-nav-link="projects">
+      <ion-icon name="triangle-outline"></ion-icon>
+      <span>Projects</span>
+    </button>
+
+  </div>
+</nav>
+
+<!-- PROJECTS -->
+
+<article class="projects" data-page="projects">
+
+  <header>
+    <h2 class="h2 article-title">My Projects</h2>
+  </header>
+
+  <div class="project-carousel">
+
+    <div class="project-track">
+
+      <div class="project-card">
+        <img src="project1-.png" alt="Project 2">
+      </div>
+
+      <div class="project-card">
+        <img src="project2.png" alt="Project 3">
+      </div>
+
+      <div class="project-card">
+        <img src="project3.png" alt="Project 5">
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="project-indicators"></div>
+
+</article>
+      
+
+      <!-- ABOUT -->
+
+      <article class="about active" data-page="about">
+
+        <header>
+          <h2 class="h2 article-title">About me</h2>
+        </header>
+
+        <section class="about-text">
+
+          <p>
+            woi lah cik, perkenalan dulu lah ya nama saya
+            <strong>alfaditya</strong>, saya seorang siswa yang belajar
+            menjadi web developer secara bertahap dan pelan.
+          </p>
+
+          <p>
+            saya seorang mahasiswa sma negeri * mandau kelas 10.
+          </p>
+
+        </section>
+
+
+        <!-- SERVICE -->
+
+        <section class="service">
+
+          <h3 class="h3 service-title">What i'm doing</h3>
+
+          <ul class="service-list">
+
+            <!-- STUDY -->
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img
+                  src="icon-design.svg"
+                  alt="design icon"
+                  width="40"
+                >
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Study</h4>
+
+                <p class="service-item-text">
+                  orang yang serius menghadapi masa depan.
+                </p>
+              </div>
+
+            </li>
+
+
+            <!-- KATRAX -->
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img
+                  src="icon-app.svg"
+                  alt="mobile app icon"
+                  width="40"
+                >
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Pengurus KatRax</h4>
+
+                <p class="service-item-text">
+                  Saya mengurus tools bernama KatRax itu adalah
+                  1 project yang saya kembangkan.
+                </p>
+              </div>
+
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+    </div>
+    
+  </main>
+  
+  <!-- JAVASCRIPT -->
+
+  <script>
+    'use strict';
+
+    // SIDEBAR TOGGLE
+
+    const sidebar = document.querySelector("[data-sidebar]");
+    const sidebarBtn = document.querySelector("[data-sidebar-btn]");
+
+    if (sidebar && sidebarBtn) {
+      sidebarBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("active");
+      });
+    }
+
+
+    // HTML PROTECTION: ANTI RIGHT CLICK
+
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+
+    // HTML PROTECTION: ANTI COPY, CUT, SELECT & DRAG
+
+    ["copy", "cut", "selectstart", "dragstart"].forEach(function (event) {
+      document.addEventListener(event, function (e) {
+        e.preventDefault();
+      });
+    });
+
+
+    // HTML PROTECTION: ANTI KEYBOARD SHORTCUTS
+
+    document.addEventListener("keydown", function (e) {
+
+      const key = e.key.toLowerCase();
+
+      // Ctrl shortcuts
+      if (
+        e.ctrlKey &&
+        ["c", "x", "a", "u", "s"].includes(key)
+      ) {
+        e.preventDefault();
+      }
+
+      // Ctrl + Shift shortcuts
+      if (
+        e.ctrlKey &&
+        e.shiftKey &&
+        ["i", "j", "c"].includes(key)
+      ) {
+        e.preventDefault();
+      }
+
+      // F12
+      if (e.key === "F12") {
+        e.preventDefault();
+      }
+
+    });
+
+/* ==============================
+   PAGE NAVIGATION
+============================== */
+
+const navButtons = document.querySelectorAll("[data-nav-link]");
+const pages = document.querySelectorAll("[data-page]");
+
+navButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.navLink;
+
+    navButtons.forEach(btn => btn.classList.remove("active"));
+    pages.forEach(page => page.classList.remove("active"));
+
+    button.classList.add("active");
+
+    const targetPage = document.querySelector(
+      `[data-page="${target}"]`
+    );
+
+    if (targetPage) {
+      targetPage.classList.add("active");
+    }
+  });
+});
+
+
+/* ==============================
+   PROJECT AUTO SLIDER
+============================== */
+
+const projectTrack = document.querySelector(".project-track");
+const projectCards = document.querySelectorAll(".project-card");
+const projectIndicators = document.querySelector(".project-indicators");
+
+if (projectTrack && projectCards.length) {
+
+  let currentProject = 0;
+  let autoSlide;
+  let isInteracting = false;
+
+  // Create indicators
+  projectCards.forEach((_, index) => {
+    const dot = document.createElement("span");
+
+    dot.className = "project-dot";
+    dot.addEventListener("click", () => {
+      goToProject(index);
+      restartAutoSlide();
+    });
+
+    projectIndicators.appendChild(dot);
+  });
+
+  const dots = projectIndicators.querySelectorAll(".project-dot");
+
+  function updateProjectDots() {
+    dots.forEach((dot, index) => {
+      dot.classList.toggle("active", index === currentProject);
+    });
+  }
+
+  function goToProject(index) {
+    currentProject = index;
+
+    projectTrack.scrollTo({
+      left: projectCards[index].offsetLeft -
+        projectTrack.offsetLeft +
+        projectTrack.scrollLeft -
+        12,
+      behavior: "smooth"
+    });
+
+    updateProjectDots();
+  }
+
+  function nextProject() {
+    if (isInteracting) return;
+
+    currentProject = (currentProject + 1) % projectCards.length;
+    goToProject(currentProject);
+  }
+
+  function startAutoSlide() {
+    clearInterval(autoSlide);
+
+    autoSlide = setInterval(() => {
+      nextProject();
+    }, 6500);
+  }
+
+  function restartAutoSlide() {
+    startAutoSlide();
+  }
+
+  projectTrack.addEventListener("scroll", () => {
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    projectCards.forEach((card, index) => {
+      const distance = Math.abs(
+        card.offsetLeft -
+        projectTrack.offsetLeft +
+        projectTrack.scrollLeft -
+        12
+      );
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    currentProject = closestIndex;
+    updateProjectDots();
+  });
+
+  projectTrack.addEventListener("touchstart", () => {
+    isInteracting = true;
+    clearInterval(autoSlide);
+  }, { passive: true });
+
+  projectTrack.addEventListener("touchend", () => {
+    isInteracting = false;
+    restartAutoSlide();
+  }, { passive: true });
+
+  projectTrack.addEventListener("pointerdown", () => {
+    isInteracting = true;
+    clearInterval(autoSlide);
+  });
+
+  window.addEventListener("pointerup", () => {
+    if (isInteracting) {
+      isInteracting = false;
+      restartAutoSlide();
+    }
+  });
+
+  updateProjectDots();
+  startAutoSlide();
+    }
+
+/* =================================
+   GLASS NAVIGATION SLIDER
+================================= */
+
+const navGlass = document.querySelector(".navbar-glass");
+const navGlider = document.querySelector(".nav-glider");
+const navItems = document.querySelectorAll(".navbar-link");
+
+function moveNavGlider(button) {
+  if (!navGlass || !navGlider || !button) return;
+
+  const glassRect = navGlass.getBoundingClientRect();
+  const buttonRect = button.getBoundingClientRect();
+
+  navGlider.style.width = `${buttonRect.width}px`;
+
+  navGlider.style.transform =
+    `translateX(${buttonRect.left - glassRect.left - 8}px)`;
+}
+
+function updateNavGlass() {
+  const activeButton = document.querySelector(
+    ".navbar-link.active"
+  );
+
+  if (activeButton) {
+    moveNavGlider(activeButton);
+  }
+}
+
+navItems.forEach(button => {
+  button.addEventListener("click", () => {
+    requestAnimationFrame(updateNavGlass);
+  });
+});
+
+window.addEventListener("resize", updateNavGlass);
+
+window.addEventListener("load", updateNavGlass);
+
+updateNavGlass();
+
+
+/* =================================
+   LONG PRESS GLASS EFFECT
+================================= */
+
+let pressTimer;
+
+
+/* =====================================
+   IOS GLASS LONG PRESS
+===================================== */
+
+const glassContainer = document.querySelector(".navbar-glass");
+
+if (glassContainer) {
+  let holdTimer;
+  let isHolding = false;
+
+  function startGlassPress() {
+    clearTimeout(holdTimer);
+
+    holdTimer = setTimeout(() => {
+      isHolding = true;
+      glassContainer.classList.add("holding");
+    }, 350);
+  }
+
+  function endGlassPress() {
+    clearTimeout(holdTimer);
+
+    if (isHolding) {
+      glassContainer.classList.remove("holding");
+      isHolding = false;
+    }
+  }
+
+  glassContainer.addEventListener("pointerdown", startGlassPress);
+
+  ["pointerup", "pointerleave", "pointercancel"].forEach(event => {
+    glassContainer.addEventListener(event, endGlassPress);
+  });
+
+  window.addEventListener("blur", endGlassPress);
+}
+
+    
+  </script>
+
+
+  <!-- IONICONS -->
+
+  <script
+    type="module"
+    src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js">
+  </script>
+
+  <script
+    nomodule
+    src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js">
+  </script>
+
+</body>
+</html>
